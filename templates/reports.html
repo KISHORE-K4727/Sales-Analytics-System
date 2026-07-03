@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block page_title %}Reports & Downloads{% endblock %}
+{% block content %}
+<div class="download-grid">
+    <a class="download-card" href="{{ url_for('download_report', folder='excel', filename=reports.excel) }}">
+        <i class="bi bi-file-earmark-excel-fill"></i>
+        <strong>Excel Report</strong>
+        <span>Workbook with cleaned data and analytics sheets</span>
+    </a>
+    <a class="download-card" href="{{ url_for('download_report', folder='csv', filename=reports.cleaned_csv) }}">
+        <i class="bi bi-filetype-csv"></i>
+        <strong>Cleaned CSV</strong>
+        <span>Processed dataset ready for downstream analysis</span>
+    </a>
+    <a class="download-card" href="{{ url_for('download_report', folder='csv', filename=reports.summary_csv) }}">
+        <i class="bi bi-clipboard-data-fill"></i>
+        <strong>Summary CSV</strong>
+        <span>KPI summary for quick reporting</span>
+    </a>
+</div>
+
+<section class="panel mt-4">
+    <div class="panel-heading"><h2>Chart Downloads</h2></div>
+    <div class="chart-links">
+        {% for key, filename in charts.items() %}
+            <a href="{{ url_for('download_chart', filename=filename) }}"><i class="bi bi-image-fill"></i>{{ key.replace('_', ' ').title() }}</a>
+        {% endfor %}
+    </div>
+</section>
+{% endblock %}
+

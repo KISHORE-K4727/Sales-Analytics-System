@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block page_title %}AI Business Insights{% endblock %}
+{% block content %}
+<div class="insight-grid">
+    {% for insight in insights %}
+        <article class="insight-card">
+            <i class="bi bi-stars"></i>
+            <h2>{{ insight.title }}</h2>
+            <p>{{ insight.body }}</p>
+        </article>
+    {% endfor %}
+</div>
+{% endblock %}
+

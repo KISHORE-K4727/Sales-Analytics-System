@@ -1,0 +1,191 @@
+.kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.kpi-card {
+    min-height: 150px;
+    padding: 20px;
+    border-radius: 8px;
+    border: 1px solid rgba(255, 255, 255, 0.65);
+    background: linear-gradient(145deg, rgba(255, 255, 255, 0.86), rgba(255, 255, 255, 0.58));
+    backdrop-filter: blur(14px);
+    box-shadow: 0 18px 42px rgba(15, 23, 42, 0.1);
+}
+
+.kpi-icon {
+    width: 42px;
+    height: 42px;
+    display: grid;
+    place-items: center;
+    border-radius: 8px;
+    background: #e0f2fe;
+    color: #0369a1;
+    font-size: 1.2rem;
+    margin-bottom: 18px;
+}
+
+.kpi-card span {
+    display: block;
+    color: #64748b;
+    font-size: 0.88rem;
+    font-weight: 700;
+    margin-bottom: 8px;
+}
+
+.kpi-card strong {
+    display: block;
+    font-size: 1.35rem;
+    line-height: 1.2;
+    overflow-wrap: anywhere;
+}
+
+.clean-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    gap: 12px;
+}
+
+.clean-list li {
+    display: flex;
+    gap: 10px;
+    color: #334155;
+}
+
+.clean-list i {
+    color: #16a34a;
+}
+
+.upload-form {
+    display: grid;
+    gap: 18px;
+}
+
+.drop-zone {
+    min-height: 260px;
+    display: grid;
+    place-items: center;
+    align-content: center;
+    gap: 10px;
+    border: 2px dashed #93c5fd;
+    border-radius: 8px;
+    background: #eff6ff;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.drop-zone:hover,
+.drop-zone.drag-over {
+    background: #dbeafe;
+    border-color: #2563eb;
+}
+
+.drop-zone i {
+    font-size: 3rem;
+    color: #2563eb;
+}
+
+.drop-zone span {
+    font-size: 1.25rem;
+    font-weight: 800;
+}
+
+.drop-zone small,
+.upload-status {
+    color: #64748b;
+}
+
+.drop-zone input {
+    display: none;
+}
+
+.chart-grid,
+.insight-grid,
+.download-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px;
+}
+
+.insight-card,
+.download-card {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 22px;
+    text-decoration: none;
+    color: var(--ink);
+    box-shadow: 0 16px 40px rgba(15, 23, 42, 0.07);
+}
+
+.insight-card i,
+.download-card i {
+    color: var(--primary);
+    font-size: 1.6rem;
+}
+
+.insight-card h2,
+.download-card strong {
+    display: block;
+    font-size: 1.05rem;
+    margin: 14px 0 8px;
+    font-weight: 800;
+}
+
+.insight-card p,
+.download-card span {
+    color: #64748b;
+    margin: 0;
+}
+
+.download-card:hover {
+    transform: translateY(-2px);
+    color: var(--primary);
+}
+
+.chart-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.chart-links a {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 12px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    text-decoration: none;
+    color: var(--ink);
+    background: #f8fafc;
+}
+
+.feature-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+    margin-top: 18px;
+}
+
+.feature-list span {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+}
+
+.feature-list i {
+    color: #16a34a;
+}
+
+.table-panel {
+    height: 100%;
+}
+
+.table {
+    font-size: 0.92rem;
+}
+

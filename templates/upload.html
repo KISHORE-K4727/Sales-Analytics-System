@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block page_title %}Dataset Upload{% endblock %}
+{% block content %}
+<section class="panel">
+    <form method="post" enctype="multipart/form-data" class="upload-form">
+        <label class="drop-zone" id="dropZone">
+            <i class="bi bi-cloud-arrow-up-fill"></i>
+            <span>Drop CSV or Excel file here</span>
+            <small>or click to browse</small>
+            <input type="file" name="dataset" id="datasetInput" accept=".csv,.xlsx" required>
+        </label>
+        <div class="upload-status" id="uploadStatus">No file selected</div>
+        <button class="btn btn-primary btn-lg" type="submit"><i class="bi bi-arrow-repeat me-2"></i>Process Dataset</button>
+    </form>
+</section>
+{% endblock %}
+

@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block page_title %}Data Visualizations{% endblock %}
+{% block content %}
+<div class="chart-grid">
+    {% for key, filename in charts.items() %}
+        <section class="panel">
+            <div class="panel-heading">
+                <h2>{{ key.replace('_', ' ').title() }}</h2>
+                <a class="btn btn-sm btn-outline-primary" href="{{ url_for('download_chart', filename=filename) }}"><i class="bi bi-download"></i></a>
+            </div>
+            <img class="chart-img" src="{{ url_for('chart_image', filename=filename) }}" alt="{{ key }}">
+        </section>
+    {% endfor %}
+</div>
+{% endblock %}

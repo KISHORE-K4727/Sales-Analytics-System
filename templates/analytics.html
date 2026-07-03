@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block page_title %}Business Analytics{% endblock %}
+{% block content %}
+<div class="row g-4">
+    {% for title, rows, value_col in [
+        ('Monthly Sales & Profit', analytics.monthly, 'Sales'),
+        ('Top Products', analytics.product_sales, 'Sales'),
+        ('Top Customers', analytics.customer_sales, 'Sales'),
+        ('Category-wise Sales', analytics.category_sales, 'Sales'),
+        ('Region-wise Sales', analytics.region_sales, 'Sales')
+    ] %}
+    <div class="col-lg-6">
+        <section class="panel table-panel">
+            <div class="panel-heading"><h2>{{ title }}</h2></div>
+            <div class="table-responsive">
+                {{ rows.to_html(classes='table table-hover align-middle', index=False, border=0) | safe }}
+            </div>
+        </section>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}
+

@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% block page_title %}Sales & Business Analytics{% endblock %}
+{% block content %}
+<div class="kpi-grid">
+    {% set cards = [
+        ('Total Sales', money(kpis.total_sales), 'bi-currency-dollar'),
+        ('Total Profit', money(kpis.total_profit), 'bi-cash-stack'),
+        ('Total Orders', kpis.total_orders, 'bi-receipt-cutoff'),
+        ('Total Customers', kpis.total_customers, 'bi-people-fill'),
+        ('Average Order Value', money(kpis.average_order_value), 'bi-bag-check-fill'),
+        ('Best Selling Product', kpis.best_product, 'bi-box-seam-fill'),
+        ('Best Performing Region', kpis.best_region, 'bi-geo-alt-fill'),
+        ('Best Selling Category', kpis.best_category, 'bi-tags-fill')
+    ] %}
+    {% for label, value, icon in cards %}
+        <article class="kpi-card fade-in">
+            <div class="kpi-icon"><i class="bi {{ icon }}"></i></div>
+            <span>{{ label }}</span>
+            <strong>{{ value }}</strong>
+        </article>
+    {% endfor %}
+</div>
+
+<div class="row g-4 mt-1">
+    <div class="col-xl-8">
+        <section class="panel">
+            <div class="panel-heading">
+                <h2>Monthly Sales Trend</h2>
+                <a href="{{ url_for('download_chart', filename=charts.monthly_sales) }}" class="btn btn-sm btn-outline-primary"><i class="bi bi-download"></i></a>
+            </div>
+            <img class="chart-img" src="{{ url_for('chart_image', filename=charts.monthly_sales) }}" alt="Monthly sales chart">
+        </section>
+    </div>
+    <div class="col-xl-4">
+        <section class="panel h-100">
+            <div class="panel-heading"><h2>Processing Notes</h2></div>
+            {% if cleaning_notes %}
+                <ul class="clean-list">
+                    {% for note in cleaning_notes %}
+                        <li><i class="bi bi-check2-circle"></i>{{ note }}</li>
+                    {% endfor %}
+                </ul>
+            {% else %}
+                <p class="muted-text">Dataset processed successfully with no cleaning warnings.</p>
+            {% endif %}
+        </section>
+    </div>
+</div>
+{% endblock %}
